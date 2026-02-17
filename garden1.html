@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>The Garden</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #f7f5ef;
+      font-family: "Songti SC", "Noto Serif SC", serif;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* ===== 荷塘背景 ===== */
+    .lotus {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(120, 150, 130, 0.06);
+      animation: drift 40s linear infinite;
+    }
+
+    .lotus.one {
+      width: 320px;
+      height: 320px;
+      top: 55%;
+      left: 15%;
+    }
+
+    .lotus.two {
+      width: 420px;
+      height: 420px;
+      top: 20%;
+      left: 60%;
+      animation-duration: 55s;
+    }
+
+    @keyframes drift {
+      from { transform: translateX(0); }
+      to { transform: translateX(30px); }
+    }
+
+    /* ===== 中央选择 ===== */
+    .container {
+      text-align: center;
+      z-index: 2;
+    }
+
+    .choice {
+      margin: 70px 0;
+      cursor: pointer;
+    }
+
+    .zh {
+      font-size: 38px;
+      color: #111;
+      letter-spacing: 2px;
+    }
+
+    .en {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #666;
+      font-style: italic;
+    }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #888;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .choice:hover .hint {
+      opacity: 1;
+    }
+
+    /* ===== 水滴涟漪 ===== */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(80, 100, 90, 0.35);
+      transform: translate(-50%, -50%);
+      animation: ripple 1.2s ease-out forwards;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes ripple {
+      from {
+        width: 0;
+        height: 0;
+        opacity: 0.6;
+      }
+      to {
+        width: 220px;
+        height: 220px;
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 荷塘 -->
+  <div class="lotus one"></div>
+  <div class="lotus two"></div>
+
+  <!-- 中央选择 -->
+  <div class="container">
+
+    <div class="choice" onclick="enter(event, 'garden.html')">
+      <div class="zh">入园</div>
+      <div class="en">Enter the Grand View Garden</div>
+      <div class="hint">
+        情之所系，梦之所生<br>
+        <em>Where affection gives rise to dreams</em>
+      </div>
+    </div>
+
+    <div class="choice" onclick="enter(event, 'forking.html')">
+      <div class="zh">分岔</div>
+      <div class="en">Enter the Forking Paths</div>
+      <div class="hint">
+        时间在此分裂<br>
+        <em>Where time diverges</em>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function enter(e, target) {
+      const ripple = document.createElement("div");
+      ripple.className = "ripple";
+      ripple.style.left = e.clientX + "px";
+      ripple.style.top = e.clientY + "px";
+      document.body.appendChild(ripple);
+
+      setTimeout(() => {
+        window.location.href = target;
+      }, 600);
+
+      setTimeout(() => {
+        ripple.remove();
+      }, 1200);
+    }
+  </script>
+
+</body>
+</html>
